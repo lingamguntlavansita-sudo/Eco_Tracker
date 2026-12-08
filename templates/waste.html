@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Tracking | Eco Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <a href="{{ url_for('dashboard') }}" class="logo sidebar-logo">
+                    <span class="logo-icon">E</span>
+                    <span>ECO TRACKER</span>
+                </a>
+
+                <button class="sidebar-close" id="sidebarClose">×</button>
+
+                <nav class="dashboard-nav">
+                    <div class="nav-section-title">OVERVIEW</div>
+                    <a href="{{ url_for('dashboard') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <div class="nav-section-title">TRACK</div>
+                    <a href="{{ url_for('carbon') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">CO₂</span>
+                        <span>Carbon</span>
+                    </a>
+                    <a href="{{ url_for('electricity') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">⚡</span>
+                        <span>Electricity</span>
+                    </a>
+                    <a href="{{ url_for('water') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">W</span>
+                        <span>Water</span>
+                    </a>
+                    <a href="{{ url_for('waste') }}" class="dashboard-nav-link active">
+                        <span class="nav-icon">♻</span>
+                        <span>Waste</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon">✦</span>
+                    <div>
+                        <strong>Eco Tip</strong>
+                        <p>Compost organic waste to reduce landfill volume.</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('index') }}" class="sidebar-logout">← Back to Home</a>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <button class="mobile-sidebar-button" id="sidebarOpen">☰</button>
+                <div class="dashboard-header-title">
+                    <span>TRACK</span>
+                    <h1>Waste Management</h1>
+                </div>
+                <div class="dashboard-user">
+
+    <div class="user-info">
+
+        <span class="user-greeting">
+            Welcome back,
+        </span>
+
+        <strong>
+            {{ user_name | default('Eco User') }}
+        </strong>
+
+    </div>
+
+    <div class="user-avatar">
+        {{ user_initials | default('EU') }}
+    </div>
+
+</div>
+            </header>
+
+            <!-- INTRO -->
+            <section class="tracking-intro">
+                <div>
+                    <span class="banner-label">WASTE RECORD</span>
+                    <h2>Encourage responsible <em>waste management.</em></h2>
+                    <p>Record waste generation, recycling quantities, and disposal methods.</p>
+                </div>
+                <div class="tracking-total">
+                    <span>This Day</span>
+                    <strong>{{ today_total | default(0) }}<small>kg</small></strong>
+                </div>
+            </section>
+
+            <!-- FORM -->
+            <section class="tracking-layout">
+
+                <div class="dashboard-panel form-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span>ADD RECORD</span>
+                            <h3>Waste Activity</h3>
+                        </div>
+                    </div>
+
+                    <form id="wasteForm" class="tracking-form" action="{{ url_for('add_waste') }}" method="POST">
+
+                        <div class="form-section-title">
+                            <span>01</span>
+                            <div>
+                                <strong>Waste Details</strong>
+                                <small>Select waste type and quantities</small>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="tracking-form-group">
+                                <label for="waste_type">Waste Type</label>
+                                <select name="waste_type" id="waste_type" class="form-control" required>
+                                    <option value="" disabled selected>Select waste type</option>
+                                    <option value="Organic">Organic</option>
+                                    <option value="Plastic">Plastic</option>
+                                    <option value="Paper">Paper</option>
+                                    <option value="Glass">Glass</option>
+                                    <option value="Metal">Metal</option>
+                                    <option value="Electronic">Electronic</option>
+                                </select>
+                            </div>
+
+                            <div class="tracking-form-group">
+                                <label for="quantity">Total Quantity</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="quantity" name="quantity" placeholder="0" min="0" step="0.01" required>
+                                    <span>kg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="tracking-form-group">
+                                <label for="recycledQuantity">Recycled Quantity</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="recycledQuantity" name="recycled_quantity" placeholder="0" min="0" step="0.01">
+                                    <span>kg</span>
+                                </div>
+                            </div>
+
+                            <div class="tracking-form-group">
+                                <label for="disposalMethod">Disposal Method</label>
+                                <select name="disposal_method" id="disposalMethod" class="form-control">
+                                    <option value="" disabled selected>Select method</option>
+                                    <option value="Recycling Bin">Recycling Bin</option>
+                                    <option value="Composting">Composting</option>
+                                    <option value="Landfill">Landfill</option>
+                                    <option value="Incineration">Incineration</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tracking-form-group">
+                            <label for="wasteDate">Record Date</label>
+                            <input type="date" id="wasteDate" name="record_date" required>
+                        </div>
+
+                        <div class="record-summary">
+                            <span>RECORD SUMMARY</span>
+                            <div>
+                                <strong id="summaryWaste">0 kg</strong>
+                                <small>estimated waste</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="tracking-submit">
+                            Save Waste Record <span>→</span>
+                        </button>
+
+                    </form>
+                </div>
+
+                <aside class="tracking-side">
+    <div class="dashboard-panel insight-panel">
+        <span>WASTE GENERATED</span>
+        <h3>Total Generated</h3>
+        <strong>{{ total_all | default(0) }}<small>kg</small></strong>
+        <div class="impact-line"><span style="width: 40%;"></span></div>
+        <p>Increase your recycling ratio to minimize environmental footprint.</p>
+    </div>
+</aside>
+
+                    <div class="dashboard-panel tip-panel">
+                        <div class="tip-large-icon">♻</div>
+                        <span>ECO TIP</span>
+                        <h3>Separate recyclables</h3>
+                        <p>Keep plastics and paper clean and dry before throwing them into recycling bins.</p>
+                    </div>
+                </aside>
+
+            </section>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script>
+    const totalQuantityInput = document.querySelector('[name="quantity"]');
+    const recycledQuantityInput = document.querySelector('[name="recycled_quantity"]');
+    const summaryWasteText = document.getElementById('summaryWaste');
+
+    function calculateWasteImpact() {
+        if (!totalQuantityInput) return;
+        const total = parseFloat(totalQuantityInput.value) || 0;
+        
+        // Suggest 30% recycled by default if empty
+        if (recycledQuantityInput && (!recycledQuantityInput.value || recycledQuantityInput.value == "0")) {
+            recycledQuantityInput.value = (total * 0.30).toFixed(2);
+        }
+
+        if (summaryWasteText) {
+            summaryWasteText.textContent = `${total.toFixed(1)} kg`;
+        }
+    }
+
+    if (totalQuantityInput) totalQuantityInput.addEventListener('input', calculateWasteImpact);
+    </script>
+
+</body>
+</html>

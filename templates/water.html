@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Tracking | Eco Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <a href="{{ url_for('dashboard') }}" class="logo sidebar-logo">
+                    <span class="logo-icon">E</span>
+                    <span>ECO TRACKER</span>
+                </a>
+
+                <button class="sidebar-close" id="sidebarClose">×</button>
+
+                <nav class="dashboard-nav">
+                    <div class="nav-section-title">OVERVIEW</div>
+                    <a href="{{ url_for('dashboard') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <div class="nav-section-title">TRACK</div>
+                    <a href="{{ url_for('carbon') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">CO₂</span>
+                        <span>Carbon</span>
+                    </a>
+                    <a href="{{ url_for('electricity') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">⚡</span>
+                        <span>Electricity</span>
+                    </a>
+                    <a href="{{ url_for('water') }}" class="dashboard-nav-link active">
+                        <span class="nav-icon">W</span>
+                        <span>Water</span>
+                    </a>
+                    <a href="{{ url_for('waste') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">♻</span>
+                        <span>Waste</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon">✦</span>
+                    <div>
+                        <strong>Eco Tip</strong>
+                        <p>Fix leaking taps promptly to save thousands of liters.</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('index') }}" class="sidebar-logout">← Back to Home</a>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <button class="mobile-sidebar-button" id="sidebarOpen">☰</button>
+                <div class="dashboard-header-title">
+                    <span>TRACK</span>
+                    <h1>Water Consumption</h1>
+                </div>
+                <div class="dashboard-user">
+
+    <div class="user-info">
+
+        <span class="user-greeting">
+            Welcome back,
+        </span>
+
+        <strong>
+            {{ user_name | default('Eco User') }}
+        </strong>
+
+    </div>
+
+    <div class="user-avatar">
+        {{ user_initials | default('EU') }}
+    </div>
+
+</div>
+            </header>
+
+            <!-- INTRO -->
+            <section class="tracking-intro">
+                <div>
+                    <span class="banner-label">WATER RECORD</span>
+                    <h2>Understand your <em>water usage patterns.</em></h2>
+                    <p>Record daily water consumption activities across your household.</p>
+                </div>
+                <div class="tracking-total">
+                    <span>This Day</span>
+                    <strong>{{ today_total | default(0) }}<small>L</small></strong>
+                </div>
+            </section>
+
+            <!-- FORM -->
+            <section class="tracking-layout">
+
+                <div class="dashboard-panel form-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span>ADD RECORD</span>
+                            <h3>Water Activity</h3>
+                        </div>
+                    </div>
+
+                    <form id="waterForm" class="tracking-form" action="{{ url_for('add_water') }}" method="POST">
+
+                        <div class="form-section-title">
+                            <span>01</span>
+                            <div>
+                                <strong>Activity Information</strong>
+                                <small>Select activity type and water consumed</small>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="tracking-form-group">
+                                <label for="activity_type">Activity Type</label>
+                                <select name="activity_type" id="activity_type" class="form-control" required>
+                                    <option value="" disabled selected>Select an activity</option>
+                                    <option value="Shower">Shower</option>
+                                    <option value="Laundry">Laundry</option>
+                                    <option value="Dishes">Dishes</option>
+                                    <option value="Gardening">Gardening</option>
+                                    <option value="Drinking">Drinking</option>
+                                </select>
+                            </div>
+
+                            <div class="tracking-form-group">
+                                <label for="waterConsumed">Water Consumed</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="waterConsumed" name="water_consumed" placeholder="0" min="0" step="0.1" required>
+                                    <span>Liters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tracking-form-group">
+                            <label for="waterDate">Record Date</label>
+                            <input type="date" id="waterDate" name="record_date" required>
+                        </div>
+
+                        <div class="record-summary">
+                            <span>RECORD SUMMARY</span>
+                            <div>
+                                <strong id="summaryWater">0 Liters</strong>
+                                <small>estimated consumption</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="tracking-submit">
+                            Save Water Record <span>→</span>
+                        </button>
+
+                    </form>
+                </div>
+
+                <aside class="tracking-side">
+    <div class="dashboard-panel insight-panel">
+        <span>WATER CONSUMPTION</span>
+        <h3>Total Consumed</h3>
+        <strong>{{ total_all | default(0) }}<small>L</small></strong>
+        <div class="impact-line"><span style="width: 50%;"></span></div>
+        <p>Monitor your daily usage to maintain sustainable consumption habits.</p>
+    </div>
+
+    <div class="dashboard-panel tip-panel">
+        <div class="tip-large-icon">💧</div>
+        <span>ECO TIP</span>
+        <h3>Shorten showers</h3>
+        <p>Cutting your shower time by just 2 minutes can save up to 20 liters of water.</p>
+    </div>
+</aside>
+
+            </section>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script>
+    const activitySelect = document.getElementById('activity_type');
+    const waterConsumedInput = document.querySelector('[name="water_consumed"]');
+    const summaryWaterText = document.getElementById('summaryWater');
+
+    const waterEstimates = {
+        'Shower': 65.0,
+        'Laundry': 50.0,
+        'Dishes': 20.0,
+        'Gardening': 100.0,
+        'Drinking': 3.0
+    };
+
+    function calculateWaterImpact() {
+        if (!activitySelect || !waterConsumedInput) return;
+        const activity = activitySelect.value;
+        const defaultLitres = waterEstimates[activity] || 10.0;
+        
+        waterConsumedInput.value = defaultLitres.toFixed(1);
+        if (summaryWaterText) {
+            summaryWaterText.textContent = `${defaultLitres.toFixed(1)} Liters`;
+        }
+    }
+
+    if (activitySelect) activitySelect.addEventListener('change', calculateWaterImpact);
+    if (waterConsumedInput) waterConsumedInput.addEventListener('input', function() {
+        if (summaryWaterText) summaryWaterText.textContent = `${parseFloat(waterConsumedInput.value || 0).toFixed(1)} Liters`;
+    });
+    </script>
+
+</body>
+</html>

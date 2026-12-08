@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eco Tracker | Track Your Impact</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="{{ url_for('index') }}" class="logo">
+            <span class="logo-icon">E</span>
+            <span>ECO TRACKER</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        </nav>
+
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Get Started
+        </a>
+
+        <button class="menu-button" id="menuButton" aria-label="Open menu">
+            ☰
+        </button>
+
+    </div>
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <span></span>
+                PERSONAL ENVIRONMENTAL TRACKER
+            </div>
+
+            <h1>
+                Track your impact.
+                <em>Build a greener tomorrow.</em>
+            </h1>
+
+            <p>
+                Eco Tracker helps you understand and monitor your environmental
+                impact through carbon emissions, electricity, water consumption,
+                and waste generation.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('register') }}" class="primary-button">
+                    Start Tracking
+                    <span>→</span>
+                </a>
+
+                <a href="#features" class="secondary-button">
+                    Explore Features
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <span class="check">✓</span>
+                Simple tracking · Personal insights · Sustainable choices
+            </div>
+
+        </div>
+
+
+        <!-- Dashboard Preview -->
+
+        <div class="hero-preview">
+
+            <div class="preview-window">
+
+                <div class="preview-top">
+
+                    <div class="preview-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <span class="preview-title">
+                        Eco Dashboard
+                    </span>
+
+                </div>
+
+
+                <div class="preview-content">
+
+                    <div class="preview-heading">
+                        <div>
+                            <small>WELCOME BACK</small>
+                            <h3>Your Impact</h3>
+                        </div>
+
+                        <div class="eco-score">
+                            <strong>82</strong>
+                            <span>Eco Score</span>
+                        </div>
+                    </div>
+
+
+                    <div class="preview-cards">
+
+                        <div class="mini-card">
+                            <div class="mini-icon carbon-icon">CO₂</div>
+                            <span>Carbon</span>
+                            <strong>24.8 kg</strong>
+                            <small>this month</small>
+                        </div>
+
+                        <div class="mini-card">
+                            <div class="mini-icon water-icon">W</div>
+                            <span>Water</span>
+                            <strong>1,240 L</strong>
+                            <small>this month</small>
+                        </div>
+
+                        <div class="mini-card">
+                            <div class="mini-icon energy-icon">⚡</div>
+                            <span>Energy</span>
+                            <strong>184 kWh</strong>
+                            <small>this month</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="preview-chart">
+
+                        <div class="chart-header">
+                            <span>Environmental Overview</span>
+                            <span class="chart-period">Monthly</span>
+                        </div>
+
+                        <div class="chart-bars">
+
+                            <div class="bar-wrapper">
+                                <div class="bar bar-1"></div>
+                                <small>Jan</small>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar bar-2"></div>
+                                <small>Feb</small>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar bar-3"></div>
+                                <small>Mar</small>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar bar-4"></div>
+                                <small>Apr</small>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar bar-5"></div>
+                                <small>May</small>
+                            </div>
+
+                            <div class="bar-wrapper">
+                                <div class="bar bar-6"></div>
+                                <small>Jun</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TRUST / STATS ================= -->
+
+<section class="stats-section">
+
+    <div class="stats-container">
+
+        <div class="stat">
+            <strong>4</strong>
+            <span>Impact Areas</span>
+        </div>
+
+        <div class="stat">
+            <strong>100%</strong>
+            <span>Personal Tracking</span>
+        </div>
+
+        <div class="stat">
+            <strong>24/7</strong>
+            <span>Accessible Dashboard</span>
+        </div>
+
+        <div class="stat">
+            <strong>∞</strong>
+            <span>Room to Improve</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about-section" id="about">
+
+    <div class="section-container">
+
+        <div class="section-tag">
+            ABOUT ECO TRACKER
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-title">
+
+                <h2>
+                    Small changes become
+                    <span>meaningful impact.</span>
+                </h2>
+
+            </div>
+
+            <div class="about-text">
+
+                <p>
+                    Eco Tracker is a database-driven environmental sustainability
+                    system designed to help users record and monitor their daily
+                    environmental activities.
+                </p>
+
+                <p>
+                    From transportation and electricity to water usage and waste,
+                    Eco Tracker brings important environmental information together
+                    in one simple platform.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section" id="features">
+
+    <div class="section-container">
+
+        <div class="features-heading">
+
+            <div>
+                <div class="section-tag">
+                    WHAT YOU CAN TRACK
+                </div>
+
+                <h2>
+                    Understand your
+                    <span>environmental footprint.</span>
+                </h2>
+            </div>
+
+            <p>
+                Record your daily activities and get a clearer picture of how
+                your lifestyle affects the environment.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <!-- Carbon -->
+
+            <article class="feature-card">
+
+                <div class="feature-number">
+                    01
+                </div>
+
+                <div class="feature-icon">
+                    CO₂
+                </div>
+
+                <h3>Carbon Emissions</h3>
+
+                <p>
+                    Track transportation, electricity, LPG and food-related
+                    emissions to understand your overall carbon footprint.
+                </p>
+
+                <a href="{{ url_for('carbon') }}" class="feature-link">
+                    Track carbon <span>→</span>
+                </a>
+
+            </article>
+
+
+            <!-- Electricity -->
+
+            <article class="feature-card featured">
+
+                <div class="feature-number">
+                    02
+                </div>
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <h3>Electricity Usage</h3>
+
+                <p>
+                    Monitor appliance usage, electricity consumption and
+                    associated carbon emissions.
+                </p>
+
+                <a href="{{ url_for('electricity') }}" class="feature-link">
+                    Track electricity <span>→</span>
+                </a>
+
+            </article>
+
+
+            <!-- Water -->
+
+            <article class="feature-card">
+
+                <div class="feature-number">
+                    03
+                </div>
+
+                <div class="feature-icon">
+                    W
+                </div>
+
+                <h3>Water Consumption</h3>
+
+                <p>
+                    Record water usage across everyday activities and
+                    understand your consumption patterns.
+                </p>
+
+                <a href="{{ url_for('water') }}" class="feature-link">
+                    Track water <span>→</span>
+                </a>
+
+            </article>
+
+
+            <!-- Waste -->
+
+            <article class="feature-card">
+
+                <div class="feature-number">
+                    04
+                </div>
+
+                <div class="feature-icon">
+                    ♻
+                </div>
+
+                <h3>Waste Management</h3>
+
+                <p>
+                    Record waste type, quantity, recycling and disposal methods
+                    to encourage responsible waste management.
+                </p>
+
+                <a href="{{ url_for('waste') }}" class="feature-link">
+                    Track waste <span>→</span>
+                </a>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="how-section" id="how-it-works">
+
+    <div class="section-container">
+
+        <div class="section-tag">
+            HOW IT WORKS
+        </div>
+
+        <h2 class="center-heading">
+            Your sustainability journey,
+            <span>made simple.</span>
+        </h2>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div>
+                    <h3>Create your account</h3>
+                    <p>
+                        Register and create your personal Eco Tracker profile.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div>
+                    <h3>Record your activities</h3>
+                    <p>
+                        Enter information about carbon, electricity, water and waste.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div>
+                    <h3>Monitor your impact</h3>
+                    <p>
+                        View your records and understand your environmental patterns.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <div>
+                    <h3>Make greener choices</h3>
+                    <p>
+                        Use your information to identify areas where you can improve.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section">
+
+    <div class="cta-container">
+
+        <div>
+            <div class="section-tag light-tag">
+                START TODAY
+            </div>
+
+            <h2>
+                Your impact starts
+                with knowing it.
+            </h2>
+
+            <p>
+                Begin tracking your environmental footprint and take the first
+                step towards more sustainable everyday choices.
+            </p>
+        </div>
+
+        <a href="{{ url_for('register') }}" class="cta-button">
+            Create Free Account
+            <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a href="{{ url_for('index') }}" class="logo footer-logo">
+                <span class="logo-icon">E</span>
+                <span>ECO TRACKER</span>
+            </a>
+
+            <p>
+                A personal environmental sustainability
+                management system.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <div>
+                <h4>Explore</h4>
+
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+            </div>
+
+
+            <div>
+                <h4>Account</h4>
+
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 Eco Tracker. All rights reserved.
+        </span>
+
+        <span>
+            Built for a greener tomorrow.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= MOBILE MENU SCRIPT ================= -->
+
+<script>
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", function () {
+    navLinks.classList.toggle("show");
+});
+
+const links = navLinks.querySelectorAll("a");
+
+links.forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+    });
+});
+
+</script>
+
+</body>
+</html>

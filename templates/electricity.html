@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Tracking | Eco Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <a href="{{ url_for('dashboard') }}" class="logo sidebar-logo">
+                    <span class="logo-icon">E</span>
+                    <span>ECO TRACKER</span>
+                </a>
+
+                <button class="sidebar-close" id="sidebarClose">×</button>
+
+                <nav class="dashboard-nav">
+                    <div class="nav-section-title">OVERVIEW</div>
+                    <a href="{{ url_for('dashboard') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <div class="nav-section-title">TRACK</div>
+                    <a href="{{ url_for('carbon') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">CO₂</span>
+                        <span>Carbon</span>
+                    </a>
+                    <a href="{{ url_for('electricity') }}" class="dashboard-nav-link active">
+                        <span class="nav-icon">⚡</span>
+                        <span>Electricity</span>
+                    </a>
+                    <a href="{{ url_for('water') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">W</span>
+                        <span>Water</span>
+                    </a>
+                    <a href="{{ url_for('waste') }}" class="dashboard-nav-link">
+                        <span class="nav-icon">♻</span>
+                        <span>Waste</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon">✦</span>
+                    <div>
+                        <strong>Eco Tip</strong>
+                        <p>Switch off appliances when they aren't being used.</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('index') }}" class="sidebar-logout">← Back to Home</a>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <button class="mobile-sidebar-button" id="sidebarOpen">☰</button>
+                <div class="dashboard-header-title">
+                    <span>TRACK</span>
+                    <h1>Electricity Usage</h1>
+                </div>
+                <div class="dashboard-user">
+
+    <div class="user-info">
+
+        <span class="user-greeting">
+            Welcome back,
+        </span>
+
+        <strong>
+            {{ user_name | default('Eco User') }}
+        </strong>
+
+    </div>
+
+    <div class="user-avatar">
+        {{ user_initials | default('EU') }}
+    </div>
+
+</div>
+            </header>
+
+            <!-- INTRO -->
+            <section class="tracking-intro">
+                <div>
+                    <span class="banner-label">ELECTRICITY RECORD</span>
+                    <h2>Understand your <em>energy consumption.</em></h2>
+                    <p>Record appliance usage and monitor electricity consumption and carbon emissions.</p>
+                </div>
+                <div class="tracking-total">
+                    <span>This month</span>
+                    <strong>{{ total_electricity | default(0) }}<small>kWh</small></strong>
+                </div>
+            </section>
+
+            <!-- FORM -->
+            <section class="tracking-layout">
+
+                <div class="dashboard-panel form-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span>ADD RECORD</span>
+                            <h3>Electricity Activity</h3>
+                        </div>
+                    </div>
+
+                    <form id="electricityForm" class="tracking-form" action="{{ url_for('add_electricity') }}" method="POST">
+
+                        <div class="form-section-title">
+                            <span>01</span>
+                            <div>
+                                <strong>Appliance Information</strong>
+                                <small>Enter the appliance and usage details</small>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="tracking-form-group">
+                                <label for="appliance_name">Appliance Name</label>
+                                <select name="appliance_name" id="appliance_name" class="form-control" required>
+                                    <option value="" disabled selected>Select an appliance</option>
+                                    <option value="Air Conditioner">Air Conditioner</option>
+                                    <option value="Refrigerator">Refrigerator</option>
+                                    <option value="Washing Machine">Washing Machine</option>
+                                    <option value="Television">Television</option>
+                                    <option value="Water Heater">Water Heater</option>
+                                    <option value="Fan">Fan</option>
+                                    <option value="Lighting">Lighting</option>
+                                </select>
+                            </div>
+
+                            <div class="tracking-form-group">
+                                <label for="usageHours">Usage Hours</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="usageHours" name="usage_hours" placeholder="0" min="0" step="0.1" required>
+                                    <span>hours</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">
+                            <span>02</span>
+                            <div>
+                                <strong>Consumption</strong>
+                                <small>Enter energy consumption information</small>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="tracking-form-group">
+                                <label for="unitsConsumed">Units Consumed</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="unitsConsumed" name="units_consumed" placeholder="0" min="0" step="0.01" required>
+                                    <span>kWh</span>
+                                </div>
+                            </div>
+
+                            <div class="tracking-form-group">
+                                <label for="carbonEmission">Carbon Emission</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="carbonEmission" name="carbon_emission" placeholder="0" min="0" step="0.01">
+                                    <span>kg CO₂</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tracking-form-group">
+                            <label for="electricityDate">Record Date</label>
+                            <input type="date" id="electricityDate" name="record_date" required>
+                        </div>
+
+                        <div class="record-summary">
+                            <span>RECORD SUMMARY</span>
+                            <div>
+                                <strong id="summaryUnits">0 kWh</strong>
+                                <small>estimated usage</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="tracking-submit">
+                            Save Electricity Record <span>→</span>
+                        </button>
+
+                    </form>
+                </div>
+
+                <aside class="tracking-side">
+    <div class="dashboard-panel insight-panel">
+        <span>ELECTRICITY USAGE</span>
+        <h3>Total Consumed</h3>
+        <strong>{{ total_all | default(0) }}<small>kWh</small></strong>
+        <div class="impact-line"><span style="width: 67%;"></span></div>
+        <p>Keep monitoring high-consumption appliances to identify opportunities to save energy.</p>
+    </div>
+
+    <div class="dashboard-panel tip-panel">
+        <div class="tip-large-icon">⚡</div>
+        <span>ECO TIP</span>
+        <h3>Reduce standby consumption</h3>
+        <p>Unplug appliances that are not needed instead of leaving them on standby.</p>
+    </div>
+</aside>
+
+            </section>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Corrected JavaScript matching HTML name attributes and IDs -->
+    <script>
+    const applianceSelect = document.getElementById('appliance_name');
+    const usageHoursInput = document.querySelector('[name="usage_hours"]');
+    const unitsConsumedInput = document.querySelector('[name="units_consumed"]');
+    const carbonEmissionInput = document.querySelector('[name="carbon_emission"]');
+    const recordSummaryText = document.getElementById('summaryUnits');
+
+    // Approximate power ratings (kW) for appliances
+    const appliancePowerRatings = {
+        'Air Conditioner': 1.5,
+        'Refrigerator': 0.2,
+        'Washing Machine': 0.5,
+        'Television': 0.1,
+        'Water Heater': 2.0,
+        'Fan': 0.075,
+        'Lighting': 0.02
+    };
+
+    const ELECTRICITY_CARBON_FACTOR = 0.85; // kg CO2 per kWh
+
+    function calculateElectricityImpact() {
+        if (!applianceSelect || !usageHoursInput) return;
+        
+        const selectedAppliance = applianceSelect.value;
+        const hours = parseFloat(usageHoursInput.value) || 0;
+        
+        // Get power rating or default to 0.1 kW
+        const powerKw = appliancePowerRatings[selectedAppliance] || 0.1;
+        
+        // Units consumed (kWh) = Power (kW) * Hours
+        const units = powerKw * hours;
+        
+        // Carbon emission = Units * Emission Factor
+        const carbon = units * ELECTRICITY_CARBON_FACTOR;
+
+        // Update form fields automatically
+        if (unitsConsumedInput) unitsConsumedInput.value = units.toFixed(2);
+        if (carbonEmissionInput) carbonEmissionInput.value = carbon.toFixed(2);
+
+        // Update the record summary text box at the bottom
+        if (recordSummaryText) {
+            recordSummaryText.textContent = `${units.toFixed(1)} kWh`;
+        }
+    }
+
+    // Add event listeners for changes
+    if (applianceSelect) applianceSelect.addEventListener('change', calculateElectricityImpact);
+    if (usageHoursInput) usageHoursInput.addEventListener('input', calculateElectricityImpact);
+    </script>
+
+</body>
+</html>
