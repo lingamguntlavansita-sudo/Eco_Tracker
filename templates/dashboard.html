@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Eco Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<div class="dashboard-layout">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+
+            <a href="{{ url_for('dashboard') }}" class="logo sidebar-logo">
+
+                <span class="logo-icon">E</span>
+
+                <span>ECO TRACKER</span>
+
+            </a>
+
+
+            <button
+                class="sidebar-close"
+                id="sidebarClose"
+            >
+                ×
+            </button>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="dashboard-nav">
+
+                <div class="nav-section-title">
+                    OVERVIEW
+                </div>
+
+                <a href="{{ url_for('index') }}"
+                   class="dashboard-nav-link">
+
+                    <span class="nav-icon">🏠</span>
+
+                    <span>Home</span>
+
+                </a>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="dashboard-nav-link active">
+
+                    <span class="nav-icon">⌂</span>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <div class="nav-section-title">
+                    TRACK
+                </div>
+
+
+                <a href="{{ url_for('carbon') }}"
+                   class="dashboard-nav-link">
+
+                    <span class="nav-icon">CO₂</span>
+
+                    <span>Carbon</span>
+
+                </a>
+
+
+                <a href="{{ url_for('electricity') }}"
+                   class="dashboard-nav-link">
+
+                    <span class="nav-icon">⚡</span>
+
+                    <span>Electricity</span>
+
+                </a>
+
+
+                <a href="{{ url_for('water') }}"
+                   class="dashboard-nav-link">
+
+                    <span class="nav-icon">W</span>
+
+                    <span>Water</span>
+
+                </a>
+
+
+                <a href="{{ url_for('waste') }}"
+                   class="dashboard-nav-link">
+
+                    <span class="nav-icon">♻</span>
+
+                    <span>Waste</span>
+
+                </a>
+
+
+                <div class="nav-section-title">
+                    ACCOUNT
+                </div>
+
+
+                <a href="#recent-activity" class="dashboard-nav-link">
+
+                    <span class="nav-icon">↺</span>
+
+                    <span>History</span>
+
+                </a>
+
+
+                <a href="{{ url_for('register') }}" class="dashboard-nav-link">
+
+                    <span class="nav-icon">◯</span>
+
+                    <span>Profile / Account</span>
+
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-tip">
+
+                <span class="tip-icon">✦</span>
+
+                <div>
+
+                    <strong>Eco Tip</strong>
+
+                    <p>
+                        Small daily changes can create
+                        a big environmental impact.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a href="{{ url_for('index') }}"
+               class="sidebar-logout">
+
+                <span>←</span>
+
+                Back to Home
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="dashboard-header">
+
+            <button
+                class="mobile-sidebar-button"
+                id="sidebarOpen"
+            >
+                ☰
+            </button>
+
+
+            <div class="dashboard-header-title">
+
+                <span>OVERVIEW</span>
+
+                <h1>Dashboard</h1>
+
+            </div>
+
+
+           <div class="dashboard-user">
+
+                <div class="user-info">
+
+                    <span class="user-greeting">
+                        Welcome back,
+                    </span>
+
+                    <strong>
+                        {{ user_name | default('Eco User') }}
+                    </strong>
+
+                </div>
+
+                <div class="user-avatar">
+                    {{ user_initials | default('EU') }}
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             WELCOME BANNER (TODAY'S ECO SCORE)
+        ================================================== -->
+
+        <section class="welcome-banner">
+
+            <div>
+
+                <span class="banner-label">
+                    YOUR ENVIRONMENTAL JOURNEY
+                </span>
+
+                <h2>
+                    Let's make today
+                    <em>more sustainable.</em>
+                </h2>
+
+                <p>
+                    Keep tracking your everyday activities and
+                    understand your environmental impact.
+                </p>
+
+            </div>
+
+
+            <div class="banner-score">
+
+                <div class="score-circle">
+
+                    <strong>{{ eco_score }}</strong>
+
+                    <span>Today's Score</span>
+
+                </div>
+
+                <small>
+                    {% if eco_score > 70 %}Good progress{% elif eco_score > 40 %}Moderate progress{% else %}Needs attention{% endif %}
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             OVERVIEW CARDS (TODAY'S METRICS)
+        ================================================== -->
+
+        <section class="dashboard-cards">
+
+
+            <!-- CARBON -->
+
+            <a href="{{ url_for('carbon') }}"
+               class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="dashboard-card-icon carbon-card-icon">
+                        CO₂
+                    </div>
+
+                    <span class="card-arrow">
+                        →
+                    </span>
+
+                </div>
+
+                <span class="card-label">
+                    CARBON EMISSIONS
+                </span>
+
+                <strong class="card-value">
+                    {{ total_carbon }}
+                    <small>kg CO₂</small>
+                </strong>
+
+                <div class="card-progress">
+
+                    <span style="width: 58%;"></span>
+
+                </div>
+
+                <p>
+                    Today's recorded emission
+                </p>
+
+            </a>
+
+
+
+            <!-- ELECTRICITY -->
+
+            <a href="{{ url_for('electricity') }}"
+               class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="dashboard-card-icon electricity-card-icon">
+                        ⚡
+                    </div>
+
+                    <span class="card-arrow">
+                        →
+                    </span>
+
+                </div>
+
+                <span class="card-label">
+                    ELECTRICITY
+                </span>
+
+                <strong class="card-value">
+                    {{ total_electricity }}
+                    <small>kWh</small>
+                </strong>
+
+                <div class="card-progress">
+
+                    <span style="width: 67%;"></span>
+
+                </div>
+
+                <p>
+                    Today's energy consumed
+                </p>
+
+            </a>
+
+
+
+            <!-- WATER -->
+
+            <a href="{{ url_for('water') }}"
+               class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="dashboard-card-icon water-card-icon">
+                        W
+                    </div>
+
+                    <span class="card-arrow">
+                        →
+                    </span>
+
+                </div>
+
+                <span class="card-label">
+                    WATER CONSUMPTION
+                </span>
+
+                <strong class="card-value">
+                    {{ total_water }}
+                    <small>L</small>
+                </strong>
+
+                <div class="card-progress">
+
+                    <span style="width: 48%;"></span>
+
+                </div>
+
+                <p>
+                    Today's water usage
+                </p>
+
+            </a>
+
+
+
+            <!-- WASTE -->
+
+            <a href="{{ url_for('waste') }}"
+               class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="dashboard-card-icon waste-card-icon">
+                        ♻
+                    </div>
+
+                    <span class="card-arrow">
+                        →
+                    </span>
+
+                </div>
+
+                <span class="card-label">
+                    WASTE GENERATED
+                </span>
+
+                <strong class="card-value">
+                    {{ total_waste }}
+                    <small>kg</small>
+                </strong>
+
+                <div class="card-progress">
+
+                    <span style="width: 35%;"></span>
+
+                </div>
+
+                <p>
+                    Today's waste recorded
+                </p>
+
+            </a>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ANALYTICS (DYNAMIC DAILY OVERVIEW CHART & QUICK ACTIONS)
+        ================================================== -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- IMPACT CHART -->
+
+            <div class="dashboard-panel chart-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span>
+                            ENVIRONMENTAL IMPACT
+                        </span>
+
+                        <h3>
+                            Daily Overview
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Render Chart.js Canvas -->
+                <div style="position: relative; height: 260px; width: 100%; margin-top: 15px;">
+                    <canvas id="dailyOverviewChart"></canvas>
+                </div>
+
+
+                <div class="chart-legend" style="margin-top: 15px;">
+
+                    <span>
+                        <i></i>
+                        Daily Activity Total
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="dashboard-panel quick-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span>
+                            QUICK ACTION
+                        </span>
+
+                        <h3>
+                            Add a Record
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+
+                    <a href="{{ url_for('carbon') }}"
+                       class="quick-action">
+
+                        <div class="quick-icon">
+                            CO₂
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Carbon
+                            </strong>
+
+                            <small>
+                                Add emission record
+                            </small>
+
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+
+                    <a href="{{ url_for('electricity') }}"
+                       class="quick-action">
+
+                        <div class="quick-icon">
+                            ⚡
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Electricity
+                            </strong>
+
+                            <small>
+                                Add energy usage
+                            </small>
+
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+
+                    <a href="{{ url_for('water') }}"
+                       class="quick-action">
+
+                        <div class="quick-icon">
+                            W
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Water
+                            </strong>
+
+                            <small>
+                                Add water usage
+                            </small>
+
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+
+                    <a href="{{ url_for('waste') }}"
+                       class="quick-action">
+
+                        <div class="quick-icon">
+                            ♻
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Waste
+                            </strong>
+
+                            <small>
+                                Add waste record
+                            </small>
+
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PERSISTENT HISTORICAL AVERAGES (WEEKLY & MONTHLY)
+        ================================================== -->
+
+        <section class="dashboard-panel" style="margin-bottom: 30px;">
+            <div class="panel-heading">
+                <div>
+                    <span>DATABASE PERSISTENCE</span>
+                    <h3>Historical Performance Averages</h3>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 15px;">
+                
+                <!-- 7-Day Rolling Average & Individual Daily Breakdown Box -->
+                <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0;">
+                    <span style="font-size: 11px; text-transform: uppercase; color: #666; font-weight: 700; letter-spacing: 0.5px;">7-Day Rolling Average</span>
+                    <div style="font-size: 28px; font-weight: bold; color: #556b2f; margin-top: 8px;">
+                        {{ avg_7day_score }} <small style="font-size: 14px; font-weight: normal; color: #666;">/ 100</small>
+                    </div>
+                    <p style="font-size: 12px; color: #777; margin-top: 5px;">Average score calculated across all 7 calendar days.</p>
+                    
+                    <h4 style="font-size: 13px; margin-top: 15px; margin-bottom: 8px; color: #333; text-transform: uppercase;">Past 7 Days Breakdown:</h4>
+                    <div style="max-height: 140px; overflow-y: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid #ddd; text-align: left; color: #555;">
+                                    <th style="padding: 6px;">Date</th>
+                                    <th style="padding: 6px; text-align: right;">Daily Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if saved_weekly_scores %}
+                                    {% for day in saved_weekly_scores %}
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 6px; color: #444;">{{ day.Week_End }}</td>
+                                        <td style="padding: 6px; text-align: right; font-weight: 600; color: #2c3e50;">{{ day.Avg_Score }} pts</td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="2" style="padding: 10px; text-align: center; color: #888;">No daily records found.</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Monthly Saved Averages Box -->
+                <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0;">
+                    <span style="font-size: 11px; text-transform: uppercase; color: #666; font-weight: 700; letter-spacing: 0.5px;">Monthly Performance Records</span>
+                    <div style="font-size: 28px; font-weight: bold; color: #2c3e50; margin-top: 8px;">
+                        {{ saved_monthly_scores[0].Avg_Score if saved_monthly_scores else 'N/A' }} <small style="font-size: 14px; font-weight: normal; color: #666;">Latest Month</small>
+                    </div>
+                    <p style="font-size: 12px; color: #777; margin-top: 5px;">Stored permanently in table <code>monthly_eco_scores</code>.</p>
+
+                    <h4 style="font-size: 13px; margin-top: 15px; margin-bottom: 8px; color: #333; text-transform: uppercase;">Saved Monthly Logs:</h4>
+                    <div style="max-height: 140px; overflow-y: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid #ddd; text-align: left; color: #555;">
+                                    <th style="padding: 6px;">Month & Year</th>
+                                    <th style="padding: 6px; text-align: right;">Avg Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if saved_monthly_scores %}
+                                    {% for month in saved_monthly_scores %}
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 6px; color: #444;">{{ month.Month_Year }}</td>
+                                        <td style="padding: 6px; text-align: right; font-weight: 600; color: #2c3e50;">{{ month.Avg_Score }} pts</td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="2" style="padding: 10px; text-align: center; color: #888;">No monthly records stored yet.</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- =================================================
+             RECENT ACTIVITY (DYNAMIC TABLE)
+        ================================================== -->
+
+        <section class="dashboard-panel recent-panel" id="recent-activity">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <span>
+                        RECENT ACTIVITY
+                    </span>
+
+                    <h3>
+                        Latest Records
+                    </h3>
+
+                </div>
+
+                <a href="#recent-activity"
+                   class="view-all">
+                    View all →
+                </a>
+
+            </div>
+
+
+           <div style="max-height: 350px; overflow-y: auto; margin-top: 10px; padding-right: 5px;">
+                <table class="activity-table" style="width: 100%; border-collapse: collapse; font-size: 15px;">
+                    <thead>
+                        <tr class="activity-row activity-header" style="text-align: left; border-bottom: 2px solid #e0e0e0; font-weight: 600; color: #444; position: sticky; top: 0; background: #fff; z-index: 1;">
+                            <th style="padding: 14px;">TYPE</th>
+                            <th style="padding: 14px;">DETAIL</th>
+                            <th style="padding: 14px;">VALUE</th>
+                            <th style="padding: 14px;">DATE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if recent_records %}
+                            {% for record in recent_records %}
+                            <tr class="activity-row" style="border-bottom: 1px solid #eee; font-weight: 500; color: #333;">
+                                <td style="padding: 14px;">
+                                    <span class="activity-type" style="display: flex; align-items: center; gap: 10px;">
+                                        <span class="activity-icon" style="background: #eef2e6; padding: 6px 10px; border-radius: 6px; font-size: 14px;">
+                                            {% if record.type == 'Electricity' %}⚡
+                                            {% elif record.type == 'Water' %}W
+                                            {% elif record.type == 'Carbon' %}CO₂
+                                            {% else %}♻{% endif %}
+                                        </span>
+                                        <strong style="font-size: 15px; font-weight: 600; color: #2c3e50;">{{ record.type }}</strong>
+                                    </span>
+                                </td>
+                                <td style="padding: 14px; font-size: 15px; font-weight: 500; color: #2c3e50;">{{ record.detail }}</td>
+                                <td style="padding: 14px; font-size: 15px; font-weight: 600;">{{ record.value }}</td>
+                                <td style="padding: 14px; font-size: 14px; color: #666;">{{ record.Record_Date.strftime('%Y-%m-%d') if record.Record_Date else 'Today' }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: #888; padding: 30px; font-size: 15px;">
+                                    No activity recorded yet. Add your first record above!
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// Sidebar Toggle Logic
+const sidebar = document.getElementById("sidebar");
+const sidebarOpen = document.getElementById("sidebarOpen");
+const sidebarClose = document.getElementById("sidebarClose");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+if (sidebarOpen) sidebarOpen.addEventListener("click", function() {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("show");
+});
+
+if (sidebarClose) sidebarClose.addEventListener("click", function() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+});
+
+if (sidebarOverlay) sidebarOverlay.addEventListener("click", function() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+});
+
+// Render Dynamic Daily Overview Chart
+const ctx = document.getElementById('dailyOverviewChart');
+if (ctx) {
+    const chartLabels = JSON.parse('{{ chart_labels | tojson | safe }}');
+    const chartData = JSON.parse('{{ chart_data | tojson | safe }}');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: 'Daily Activity Total',
+                data: chartData,
+                backgroundColor: '#556b2f',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    grid: { color: '#f0f0f0' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+}
+</script>
+
+
+</body>
+</html>

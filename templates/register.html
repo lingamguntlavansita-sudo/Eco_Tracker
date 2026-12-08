@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Eco Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='forms.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-page">
+
+    <!-- LEFT SIDE -->
+    <section class="auth-brand">
+        <div class="auth-brand-content">
+            <a href="{{ url_for('index') }}" class="logo auth-logo">
+                <span class="logo-icon">E</span>
+                <span>ECO TRACKER</span>
+            </a>
+
+            <div class="auth-message">
+                <div class="section-tag auth-tag">START YOUR JOURNEY</div>
+                <h1>Make your <em>impact visible.</em></h1>
+                <p>Create your Eco Tracker account and start recording the everyday activities that shape your environmental footprint.</p>
+            </div>
+
+            <div class="signup-benefits">
+                <div class="benefit"><span>✓</span><p>Track carbon emissions</p></div>
+                <div class="benefit"><span>✓</span><p>Monitor electricity and water</p></div>
+                <div class="benefit"><span>✓</span><p>Manage waste records</p></div>
+                <div class="benefit"><span>✓</span><p>View your environmental history</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <section class="auth-form-section">
+        <div class="auth-form-container">
+
+            <a href="{{ url_for('index') }}" class="mobile-back">
+                ← Back to home
+            </a>
+
+            <div class="form-heading">
+                <div class="section-tag">CREATE ACCOUNT</div>
+                <h2>Start tracking.</h2>
+                <p>Create your personal Eco Tracker account.</p>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="auth-form" action="{{ url_for('register') }}" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="City, State">
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="registerPassword" name="password" placeholder="Create a password" minlength="6" required>
+                        <button type="button" class="password-toggle" onclick="toggleRegisterPassword()">Show</button>
+                    </div>
+                    <small class="input-help">Use at least 6 characters.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" minlength="6" required>
+                </div>
+
+                <div class="terms-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" required>
+                        <span>I agree to the Eco Tracker terms and responsible use of the platform.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="form-submit">
+                    Create Account <span>→</span>
+                </button>
+
+                <div class="form-divider"><span>or</span></div>
+
+                <p class="switch-form">
+                    Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+                </p>
+
+            </form>
+
+            <p class="form-footer">
+                Your account information will be stored securely in MySQL.
+            </p>
+
+        </div>
+    </section>
+
+</div>
+
+<script>
+function toggleRegisterPassword() {
+    const password = document.getElementById("registerPassword");
+    const button = document.querySelector(".password-toggle");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        event.preventDefault(); // Stop submission only if passwords don't match
+        alert("Passwords do not match.");
+    }
+});
+</script>
+
+</body>
+</html>

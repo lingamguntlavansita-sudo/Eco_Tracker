@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Eco Tracker</title>
+    <style>
+        :root {
+            --bg-color: #f7f5f0;
+            --sidebar-bg: #1c2826;
+            --card-bg: #ffffff;
+            --accent-green: #27ae60;
+            --text-dark: #2c3e50;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            color: #fff;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sidebar-brand {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu a {
+            color: #a0aab2;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a.active, .sidebar-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .badge-admin {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-green);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .user-profile-summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .btn-logout {
+            background-color: #e74c3c;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Metric Cards - 5 Columns Layout */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card h4 {
+            color: var(--text-muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        /* Users Table Styling */
+        .table-container {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .table-container h3 {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .admin-table th {
+            padding: 14px;
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-table td {
+            padding: 14px;
+            font-size: 14px;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--text-dark);
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .role-admin {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .role-user {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Section -->
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                🌱 Eco Tracker
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('admin_dashboard') }}" class="active">Admin Overview</a></li>
+            </ul>
+        </div>
+        <div>
+            <a href="{{ url_for('logout') }}" class="btn-logout" style="display: block; text-align: center;">Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        
+        <div class="top-header">
+            <div>
+                <span class="badge-admin">Developer / Admin Portal</span>
+                <h1 style="color: var(--text-dark); margin-top: 5px;">System Administration</h1>
+            </div>
+            <div class="user-profile-summary">
+                <div class="avatar-circle">
+                    {{ user_initials | default('AD') }}
+                </div>
+                <div>
+                    <div style="font-weight: 600; font-size: 14px;">{{ user_name }}</div>
+                    <div style="font-size: 12px; color: var(--text-muted);">Administrator</div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn-logout" style="margin-left: 15px;">Logout</a>
+            </div>
+        </div>
+
+        <!-- Metrics Overview Grid (5 Cards) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Registered Users</h4>
+                <div class="value">{{ total_users_count }}</div>
+            </div>
+            <div class="stat-card">
+                <h4>Carbon Entries</h4>
+                <div class="value">{{ total_carbon_records }}</div>
+            </div>
+            <div class="stat-card">
+                <h4>Electricity Entries</h4>
+                <div class="value">{{ total_elec_records }}</div>
+            </div>
+            <div class="stat-card">
+                <h4>Water Entries</h4>
+                <div class="value">{{ total_water_records }}</div>
+            </div>
+            <div class="stat-card">
+                <h4>Waste Entries</h4>
+                <div class="value">{{ total_waste_records }}</div>
+            </div>
+        </div>
+
+        <!-- Database Users Management Table -->
+        <div class="table-container">
+            <h3>Registered Database Users</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Location</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if all_users %}
+                        {% for user in all_users %}
+                        <tr>
+                            <td>#{{ user.User_ID }}</td>
+                            <td style="font-weight: 600;">{{ user.Name }}</td>
+                            <td>{{ user.Email }}</td>
+                            <td>{{ user.Phone if user.Phone else 'N/A' }}</td>
+                            <td>{{ user.Location if user.Location else 'N/A' }}</td>
+                            <td>
+                                <span class="role-badge {% if user.Role == 'Admin' %}role-admin{% else %}role-user{% endif %}">
+                                    {{ user.Role | default('User') }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: var(--text-muted);">No registered users found.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

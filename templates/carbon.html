@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Tracking | Eco Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="{{ url_for('dashboard') }}" class="logo sidebar-logo">
+                <span class="logo-icon">E</span>
+                <span>ECO TRACKER</span>
+            </a>
+
+            <button class="sidebar-close" id="sidebarClose">×</button>
+
+            <nav class="dashboard-nav">
+                <div class="nav-section-title">OVERVIEW</div>
+                <a href="{{ url_for('dashboard') }}" class="dashboard-nav-link">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="nav-section-title">TRACK</div>
+                <a href="{{ url_for('carbon') }}" class="dashboard-nav-link active">
+                    <span class="nav-icon">CO₂</span>
+                    <span>Carbon</span>
+                </a>
+                <a href="{{ url_for('electricity') }}" class="dashboard-nav-link">
+                    <span class="nav-icon">⚡</span>
+                    <span>Electricity</span>
+                </a>
+                <a href="{{ url_for('water') }}" class="dashboard-nav-link">
+                    <span class="nav-icon">W</span>
+                    <span>Water</span>
+                </a>
+                <a href="{{ url_for('waste') }}" class="dashboard-nav-link">
+                    <span class="nav-icon">♻</span>
+                    <span>Waste</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-tip">
+                <span class="tip-icon">✦</span>
+                <div>
+                    <strong>Eco Tip</strong>
+                    <p>Walking or cycling for short trips can reduce emissions.</p>
+                </div>
+            </div>
+            <a href="{{ url_for('index') }}" class="sidebar-logout">← Back to Home</a>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <button class="mobile-sidebar-button" id="sidebarOpen">☰</button>
+            <div class="dashboard-header-title">
+                <span>TRACK</span>
+                <h1>Carbon Emissions</h1>
+            </div>
+            <div class="dashboard-user">
+
+    <div class="user-info">
+
+        <span class="user-greeting">
+            Welcome back,
+        </span>
+
+        <strong>
+            {{ user_name | default('Eco User') }}
+        </strong>
+
+    </div>
+
+    <div class="user-avatar">
+        {{ user_initials | default('EU') }}
+    </div>
+
+</div>
+        </header>
+
+        <!-- PAGE INTRO -->
+        <section class="tracking-intro">
+            <div>
+                <span class="banner-label">CARBON RECORD</span>
+                <h2>Measure your <em>carbon footprint.</em></h2>
+                <p>Record transportation, electricity, LPG and food-related emissions in one place.</p>
+            </div>
+            <div class="tracking-total">
+                <span>This Day</span>
+                <strong>{{ today_total | default(0) }}<small>kg CO₂</small></strong>
+            </div>
+        </section>
+
+        <!-- CARBON FORM -->
+        <section class="tracking-layout">
+
+            <div class="dashboard-panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span>ADD RECORD</span>
+                        <h3>Carbon Activity</h3>
+                    </div>
+                </div>
+
+                <form id="carbonForm" class="tracking-form" action="{{ url_for('add_carbon') }}" method="POST">
+
+                    <!-- TRANSPORT -->
+                    <div class="form-section-title">
+                        <span>01</span>
+                        <div>
+                            <strong>Transportation</strong>
+                            <small>Record your travel activity</small>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="tracking-form-group">
+                            <label for="transportType">Transport Type</label>
+                            <select id="transportType" name="transport_type" required>
+                                <option value="" disabled selected>Select transport</option>
+                                <option value="Car">Car</option>
+                                <option value="Bus">Bus</option>
+                                <option value="Train">Train</option>
+                                <option value="Bike">Bike</option>
+                                <option value="Walking">Walking</option>
+                                <option value="Motorcycle">Motorcycle</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="tracking-form-group">
+                            <label for="distance">Distance Travelled</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="distance" name="distance_travelled" placeholder="0" min="0" step="0.1">
+                                <span>km</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid single">
+                        <div class="tracking-form-group">
+                            <label for="transportEmission">Transport Emission</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="transportEmission" name="transport_emission" placeholder="0" min="0" step="0.01" readonly>
+                                <span>kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ELECTRICITY -->
+                    <div class="form-section-title">
+                        <span>02</span>
+                        <div>
+                            <strong>Electricity</strong>
+                            <small>Add electricity-related emissions</small>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="tracking-form-group">
+                            <label for="electricityUnits">Electricity Units</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="electricityUnits" name="electricity_units" placeholder="0" min="0" step="0.01">
+                                <span>kWh</span>
+                            </div>
+                        </div>
+
+                        <div class="tracking-form-group">
+                            <label for="electricityEmission">Electricity Emission</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="electricityEmission" name="electricity_emission" placeholder="0" min="0" step="0.01" readonly>
+                                <span>kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LPG -->
+                    <div class="form-section-title">
+                        <span>03</span>
+                        <div>
+                            <strong>LPG Usage</strong>
+                            <small>Record LPG consumption</small>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="tracking-form-group">
+                            <label for="lpgUsage">LPG Usage</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="lpgUsage" name="lpg_usage" placeholder="0" min="0" step="0.01">
+                                <span>kg</span>
+                            </div>
+                        </div>
+
+                        <div class="tracking-form-group">
+                            <label for="lpgEmission">LPG Emission</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="lpgEmission" name="lpg_emission" placeholder="0" min="0" step="0.01" readonly>
+                                <span>kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOOD -->
+                    <div class="form-section-title">
+                        <span>04</span>
+                        <div>
+                            <strong>Food</strong>
+                            <small>Record food-related emissions</small>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="tracking-form-group">
+                            <label for="foodType">Food Type</label>
+                            <select id="foodType" name="food_type">
+                                <option value="" disabled selected>Select food type</option>
+                                <option value="Vegetarian">Vegetarian</option>
+                                <option value="Vegan">Vegan</option>
+                                <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                <option value="Mixed">Mixed</option>
+                            </select>
+                        </div>
+
+                        <div class="tracking-form-group">
+                            <label for="foodEmission">Food Emission</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="foodEmission" name="food_emission" placeholder="0" min="0" step="0.01" readonly>
+                                <span>kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOTAL -->
+                    <div class="total-emission-box">
+                        <div>
+                            <span>TOTAL EMISSION</span>
+                            <strong id="totalEmission">0.00 kg CO₂</strong>
+                        </div>
+                        <span class="total-icon">CO₂</span>
+                    </div>
+
+                    <!-- DATE -->
+                    <div class="tracking-form-group">
+                        <label for="recordDate">Record Date</label>
+                        <input type="date" id="recordDate" name="record_date" required>
+                    </div>
+
+                    <button type="submit" class="tracking-submit">
+                        Save Carbon Record <span>→</span>
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- SIDE INFORMATION -->
+            <aside class="tracking-side">
+    <div class="dashboard-panel insight-panel">
+        <span>YOUR IMPACT</span>
+        <h3>Total Emissions</h3>
+        <strong>{{ total_all | default(0) }}<small>kg CO₂</small></strong>
+        <div class="impact-line"><span style="width: 58%;"></span></div>
+        <p>You're currently monitoring your overall environmental footprint.</p>
+    </div>
+
+    <div class="dashboard-panel tip-panel">
+        <div class="tip-large-icon">✦</div>
+        <span>ECO TIP</span>
+        <h3>Choose low-carbon transport</h3>
+        <p>Walking, cycling and public transportation can help reduce transportation-related emissions.</p>
+    </div>
+</aside>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script>
+// Sidebar Toggle
+const menuOpen = document.getElementById("sidebarOpen");
+const menuClose = document.getElementById("sidebarClose");
+const sideBar = document.getElementById("sidebar");
+const overlay = document.getElementById("sidebarOverlay");
+
+if (menuOpen) menuOpen.addEventListener("click", () => { sideBar.classList.add("open"); overlay.classList.add("show"); });
+if (menuClose) menuClose.addEventListener("click", () => { sideBar.classList.remove("open"); overlay.classList.remove("show"); });
+if (overlay) overlay.addEventListener("click", () => { sideBar.classList.remove("open"); overlay.classList.remove("show"); });
+
+// Auto-calculation logic matching app.py factors
+const transportTypeSelect = document.getElementById("transportType");
+const distanceInput = document.getElementById("distance");
+const transportEmissionInput = document.getElementById("transportEmission");
+
+const electricityUnitsInput = document.getElementById("electricityUnits");
+const electricityEmissionInput = document.getElementById("electricityEmission");
+
+const lpgUsageInput = document.getElementById("lpgUsage");
+const lpgEmissionInput = document.getElementById("lpgEmission");
+
+const foodTypeSelect = document.getElementById("foodType");
+const foodEmissionInput = document.getElementById("foodEmission");
+
+const totalEmissionDisplay = document.getElementById("totalEmission");
+
+const TRANSPORT_FACTORS = { 'Car': 0.21, 'Bus': 0.05, 'Train': 0.04, 'Bike': 0.08, 'Walking': 0.0, 'Motorcycle': 0.12, 'Other': 0.20 };
+const FOOD_FACTORS = { 'Vegetarian': 1.5, 'Vegan': 1.0, 'Non-Vegetarian': 3.3, 'Mixed': 2.2 };
+
+function calculateAllCarbon() {
+    // 1. Transport
+    const tType = transportTypeSelect ? transportTypeSelect.value : '';
+    const distance = parseFloat(distanceInput ? distanceInput.value : 0) || 0;
+    const tFactor = TRANSPORT_FACTORS[tType] || 0.20;
+    const tEmission = distance * tFactor;
+    if (transportEmissionInput) transportEmissionInput.value = tEmission.toFixed(2);
+
+    // 2. Electricity (0.85 kg per unit)
+    const eUnits = parseFloat(electricityUnitsInput ? electricityUnitsInput.value : 0) || 0;
+    const eEmission = eUnits * 0.85;
+    if (electricityEmissionInput) electricityEmissionInput.value = eEmission.toFixed(2);
+
+    // 3. LPG (2.98 kg per kg)
+    const lpgUsage = parseFloat(lpgUsageInput ? lpgUsageInput.value : 0) || 0;
+    const lEmission = lpgUsage * 2.98;
+    if (lpgEmissionInput) lpgEmissionInput.value = lEmission.toFixed(2);
+
+    // 4. Food
+    const fType = foodTypeSelect ? foodTypeSelect.value : '';
+    const fFactor = FOOD_FACTORS[fType] || 2.0;
+    const fEmission = fFactor * 1.0;
+    if (foodEmissionInput) foodEmissionInput.value = fEmission.toFixed(2);
+
+    // 5. Total Combined Emission
+    const total = tEmission + eEmission + lEmission + fEmission;
+    if (totalEmissionDisplay) {
+        totalEmissionDisplay.textContent = total.toFixed(2) + " kg CO₂";
+    }
+}
+
+// Add event listeners for live calculation
+if (transportTypeSelect) transportTypeSelect.addEventListener('change', calculateAllCarbon);
+if (distanceInput) distanceInput.addEventListener('input', calculateAllCarbon);
+if (electricityUnitsInput) electricityUnitsInput.addEventListener('input', calculateAllCarbon);
+if (lpgUsageInput) lpgUsageInput.addEventListener('input', calculateAllCarbon);
+if (foodTypeSelect) foodTypeSelect.addEventListener('change', calculateAllCarbon);
+</script>
+
+</body>
+</html>
