@@ -1,0 +1,658 @@
+/* =====================================================
+   ECO TRACKER - LOGIN & REGISTER FORMS
+===================================================== */
+
+
+/* ================= AUTH BODY ================= */
+
+.auth-body {
+
+    min-height: 100vh;
+
+    background: var(--background);
+
+}
+
+
+/* ================= AUTH PAGE ================= */
+
+.auth-page {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+}
+
+
+/* ================= BRAND SIDE ================= */
+
+.auth-brand {
+
+    background: var(--dark);
+
+    color: white;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.auth-brand::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+
+    height: 500px;
+
+    border-radius: 50%;
+
+    background: var(--ivy-green);
+
+    opacity: 0.18;
+
+    top: -220px;
+
+    right: -220px;
+
+}
+
+
+.auth-brand::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+
+    height: 350px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 50%;
+
+    bottom: -150px;
+
+    left: -100px;
+
+}
+
+
+.auth-brand-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    height: 100%;
+
+    min-height: 100vh;
+
+    padding: 45px;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.auth-logo {
+
+    color: white;
+
+}
+
+
+.auth-message {
+
+    max-width: 520px;
+
+    margin: auto 0;
+
+    padding: 60px 0;
+
+}
+
+
+.auth-tag {
+
+    color: var(--accent);
+
+}
+
+
+.auth-message h1 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(42px, 5vw, 65px);
+
+    line-height: 1.05;
+
+    letter-spacing: -1.5px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.auth-message h1 em {
+
+    display: block;
+
+    color: var(--accent);
+
+    font-weight: 500;
+
+}
+
+
+.auth-message > p {
+
+    max-width: 450px;
+
+    color: rgba(255,255,255,0.6);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ================= QUOTE ================= */
+
+.auth-quote {
+
+    display: flex;
+
+    gap: 15px;
+
+    max-width: 440px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+}
+
+
+.auth-quote > span {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 45px;
+
+    color: var(--accent);
+
+    line-height: 0.7;
+
+}
+
+
+.auth-quote p {
+
+    color: rgba(255,255,255,0.5);
+
+    font-size: 12px;
+
+    font-style: italic;
+
+    line-height: 1.7;
+
+}
+
+
+/* ================= BENEFITS ================= */
+
+.signup-benefits {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px;
+
+    margin-top: auto;
+
+    padding-bottom: 20px;
+
+}
+
+
+.benefit {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.benefit span {
+
+    width: 23px;
+
+    height: 23px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(165,173,139,0.15);
+
+    color: var(--accent);
+
+    font-size: 11px;
+
+}
+
+
+.benefit p {
+
+    color: rgba(255,255,255,0.55);
+
+    font-size: 11px;
+
+}
+
+
+/* ================= FORM SIDE ================= */
+
+.auth-form-section {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--background);
+
+    padding: 50px;
+
+}
+
+
+.auth-form-container {
+
+    width: 100%;
+
+    max-width: 470px;
+
+}
+
+
+.mobile-back {
+
+    display: none;
+
+    color: var(--ivy-green);
+
+    font-size: 12px;
+
+    margin-bottom: 30px;
+
+}
+
+
+.form-heading {
+
+    margin-bottom: 32px;
+
+}
+
+
+.form-heading h2 {
+
+    font-family: "Playfair Display", serif;
+
+    color: var(--dark);
+
+    font-size: 42px;
+
+    line-height: 1.1;
+
+    margin-bottom: 12px;
+
+}
+
+
+.form-heading p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* ================= FORM ================= */
+
+.auth-form {
+
+    width: 100%;
+
+}
+
+
+.form-group {
+
+    margin-bottom: 20px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--dark);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.label-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.forgot-password {
+
+    color: var(--ivy-green);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.form-group input {
+
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: var(--dark);
+
+    outline: none;
+
+    font-size: 13px;
+
+    transition: 0.25s;
+
+}
+
+
+.form-group input::placeholder {
+
+    color: #A0A39B;
+
+}
+
+
+.form-group input:focus {
+
+    border-color: var(--ivy-green);
+
+    box-shadow:
+        0 0 0 3px rgba(119,126,92,0.1);
+
+}
+
+
+/* ================= PASSWORD ================= */
+
+.password-wrapper {
+
+    position: relative;
+
+}
+
+
+.password-wrapper input {
+
+    padding-right: 70px;
+
+}
+
+
+.password-toggle {
+
+    position: absolute;
+
+    right: 12px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: none;
+
+    color: var(--ivy-green);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.input-help {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+
+/* ================= CHECKBOX ================= */
+
+.remember-row,
+.terms-row {
+
+    margin: 5px 0 22px;
+
+}
+
+
+.checkbox-label {
+
+    display: flex !important;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    cursor: pointer;
+
+    font-size: 11px !important;
+
+    font-weight: 400 !important;
+
+    color: var(--muted) !important;
+
+}
+
+
+.checkbox-label input {
+
+    width: 15px !important;
+
+    height: 15px !important;
+
+    min-width: 15px;
+
+    margin-top: 1px;
+
+    accent-color: var(--ivy-green);
+
+}
+
+
+/* ================= SUBMIT ================= */
+
+.form-submit {
+
+    width: 100%;
+
+    height: 52px;
+
+    border: none;
+
+    border-radius: 100px;
+
+    background: var(--dark);
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 13px;
+
+    transition: 0.3s;
+
+}
+
+
+.form-submit:hover {
+
+    background: var(--ivy-green);
+
+    transform: translateY(-2px);
+
+}
+
+
+.form-submit span {
+
+    font-size: 18px;
+
+}
+
+
+/* ================= DIVIDER ================= */
+
+.form-divider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 25px 0;
+
+    color: #A0A39B;
+
+    font-size: 10px;
+
+}
+
+
+.form-divider::before,
+.form-divider::after {
+
+    content: "";
+
+    height: 1px;
+
+    flex: 1;
+
+    background: var(--border);
+
+}
+
+
+/* ================= SWITCH ================= */
+
+.switch-form {
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+}
+
+
+.switch-form a {
+
+    color: var(--ivy-green);
+
+    font-weight: 700;
+
+}
+
+
+.form-footer {
+
+    margin-top: 30px;
+
+    text-align: center;
+
+    color: #9A9D95;
+
+    font-size: 9px;
+
+    line-height: 1.7;
+
+}
